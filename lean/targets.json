@@ -24,6 +24,30 @@
           "value": "该递推式用前十一项确定其后的计数，省去了逐一枚举相应高度的数组。"
         }
       },
+      "review": {
+        "boundary_cases": "The source begins at n=1. The first target index is sixteen, whose lagged arguments range from five through fifteen. Thus all stated subtractions stay in the source domain.",
+        "correspondence": {
+          "conclusion": "The equality uses the literal count on both sides and preserves every sign, coefficient and lag from the empirical formula. Its proof direction is positive.",
+          "correspondence": "The four frozen Lean definitions match the local block interpretation, both monotonicity conditions, the literal cardinality and the universally quantified recurrence. The bilingual statements and assumptions express the same content.",
+          "definitions": "The finite Lean carrier has n+1 rows, five columns and binary entries. Each consecutive two-by-two determinant is calculated over the integers, and the count is the cardinality of arrays satisfying both weak order conditions.",
+          "hypotheses": "The count is for five columns and requires weak increase to the right and down in the determinant grid. The recurrence universally assumes only n greater than fifteen.",
+          "reviewer": "site-review-W29JXNrwMDcLvjItPbKOVvCNaFbS6bz9sDTXrfp2z10",
+          "scope": "This entry covers the displayed recurrence at width five and the published threshold. The dossier’s minimal-order, threshold-sharpness and wider-width questions are separate. The OEIS author date describes the entry.",
+          "source_statement": "The primary source is OEIS A204612. Its title defines the array count, OFFSET starts the sequence at one, and FORMULA supplies the empirical equality for n>15."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own count and proposition. The separate Solution.lean pins and invokes the published TrureTuring theorem, with formal validation delegated to the service and repository CI.",
+        "domains": "The array entries are in Fin 2, the block grid uses Fin n by Fin 4, determinants and arithmetic are in ℤ, and n ranges over naturals satisfying 15 < n.",
+        "evidence": {
+          "audit_sha256": "acee606160596fa346c5dcd3e964715f4cfb944b559a3b7964f4902ba46c573e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "71b97158689845a0fc5a1bbadfe0657c8bd50b544cbaa27786070439010bf5c2"
+        },
+        "nonvacuity": "All-zero arrays qualify at every source height, and sixteen satisfies the threshold. The formula states an identity between finite counts defined independently of it.",
+        "preparer": "site-publication-73eccc6ee040e2fdac3d4ece2a31a2060baec659",
+        "reviewer": "site-review-W29JXNrwMDcLvjItPbKOVvCNaFbS6bz9sDTXrfp2z10",
+        "source_sha256": "c03f7937a8e90c3005cd960277e098d28a943792ef5fbc4d3ade0182d704c9c5",
+        "target_digest": "635316150a723429ebe3e2b02bc14e0ea791802a5ec4c7969d08bc9ae46d78ce"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "73eccc6ee040e2fdac3d4ece2a31a2060baec659",
         "sha256": "c03f7937a8e90c3005cd960277e098d28a943792ef5fbc4d3ade0182d704c9c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "635316150a723429ebe3e2b02bc14e0ea791802a5ec4c7969d08bc9ae46d78ce"
     }
   }
