@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122115-FB9B-hardin-a204612-eleven-term-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $(n+1)\\times 5$ arrays with entries in $\\{0,1\\}$ for which the integer determinants of the adjacent $2\\times 2$ blocks are nondecreasing along every row of blocks from left to right and along every column of blocks from top to bottom.\n\nProve the empirical recurrence from OEIS A204612 for every integer $n>15$.\n\n$$\n\\begin{aligned}\na(n)={}&18a(n-1)-73a(n-2)-256a(n-3)+2060a(n-4)\\\\\n       &-1216a(n-5)-12612a(n-6)+18224a(n-7)+20992a(n-8)\\\\\n       &-40064a(n-9)-9984a(n-10)+24576a(n-11).\n\\end{aligned}\n$$",
+          "title": "Hardin’s eleven-term recurrence conjecture for OEIS A204612",
+          "value": "The recurrence determines each later count from the preceding eleven counts, without having to enumerate the arrays at that height."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下述条件的 $(n+1)\\times 5$ 数组的个数。数组各元素取自 $\\{0,1\\}$。对相邻两行和相邻两列构成的每个 $2\\times 2$ 块取整数行列式，所得行列式在每一块行上从左到右不减，在每一块列上从上到下不减。\n\n证明 OEIS A204612 所列的经验递推式对每个整数 $n>15$ 都成立。\n\n$$\n\\begin{aligned}\na(n)={}&18a(n-1)-73a(n-2)-256a(n-3)+2060a(n-4)\\\\\n       &-1216a(n-5)-12612a(n-6)+18224a(n-7)+20992a(n-8)\\\\\n       &-40064a(n-9)-9984a(n-10)+24576a(n-11).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A204612 十一项递推猜想",
+          "value": "该递推式用前十一项确定其后的计数，省去了逐一枚举相应高度的数组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A204612, FORMULA (%F), the line beginning “Empirical: a(n)” and specifying n>15.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited on the OEIS entry, which labels the recurrence empirical. TrureTuring proves the full recurrence for the literal array count in D5.S3.Combinatorics.OrderedMinors.HardinA204612.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "73eccc6ee040e2fdac3d4ece2a31a2060baec659",
+        "sha256": "c03f7937a8e90c3005cd960277e098d28a943792ef5fbc4d3ade0182d704c9c5"
+      },
+      "state": "preparing",
+      "target_digest": "635316150a723429ebe3e2b02bc14e0ea791802a5ec4c7969d08bc9ae46d78ce"
+    }
+  }
 }
