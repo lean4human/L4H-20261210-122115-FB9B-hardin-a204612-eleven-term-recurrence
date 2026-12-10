@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $(n+1)\\times 5$ arrays with entries in $\\{0,1\\}$",
+      "id": "binary-array-count",
+      "lean_fragment": "noncomputable def HardinA204612Target.a (n : ℕ) : ℤ :=\n  (Nat.card {A : Matrix (Fin (n + 1)) (Fin 5) (Fin 2) // HardinA204612Target.OrderedMinors A} : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The top-left position of a block specifies its place in the grid of determinants. For entries $u,v$ in its top row and $w,z$ in its bottom row, its determinant is $uz-vw$ in $\\mathbb{Z}$.",
+      "id": "adjacent-integer-determinant",
+      "lean_fragment": "def HardinA204612Target.minor {n : ℕ}\n    (A : Matrix (Fin (n + 1)) (Fin 5) (Fin 2)) (i : Fin n) (j : Fin 4) : ℤ :=\n  Matrix.det !![((A i.castSucc j.castSucc).val : ℤ), ((A i.castSucc j.succ).val : ℤ);\n    ((A i.succ j.castSucc).val : ℤ), ((A i.succ j.succ).val : ℤ)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the integer determinants of the adjacent $2\\times 2$ blocks are nondecreasing along every row of blocks from left to right and along every column of blocks from top to bottom.",
+      "id": "row-and-column-order",
+      "lean_fragment": "def HardinA204612Target.OrderedMinors {n : ℕ}\n    (A : Matrix (Fin (n + 1)) (Fin 5) (Fin 2)) : Prop :=\n  (∀ i : Fin n, Monotone (HardinA204612Target.minor A i)) ∧\n    (∀ j : Fin 4, Monotone (fun i : Fin n => HardinA204612Target.minor A i j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS sequence starts at $n=1$. The condition $n>15$ puts all eleven lag indices within this range.",
+      "id": "index-domain-and-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 15 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the empirical recurrence from OEIS A204612 for every integer $n>15$.\n\n$$\n\\begin{aligned}\na(n)={}&18a(n-1)-73a(n-2)-256a(n-3)+2060a(n-4)\\\\\n       &-1216a(n-5)-12612a(n-6)+18224a(n-7)+20992a(n-8)\\\\\n       &-40064a(n-9)-9984a(n-10)+24576a(n-11).\n\\end{aligned}\n$$",
+      "id": "eleven-lag-recurrence",
+      "lean_fragment": "  ∀ n : ℕ, 15 < n →\n    HardinA204612Target.a n = 18 * HardinA204612Target.a (n - 1) -\n      73 * HardinA204612Target.a (n - 2) - 256 * HardinA204612Target.a (n - 3) +\n      2060 * HardinA204612Target.a (n - 4) - 1216 * HardinA204612Target.a (n - 5) -\n      12612 * HardinA204612Target.a (n - 6) + 18224 * HardinA204612Target.a (n - 7) +\n      20992 * HardinA204612Target.a (n - 8) - 40064 * HardinA204612Target.a (n - 9) -\n      9984 * HardinA204612Target.a (n - 10) + 24576 * HardinA204612Target.a (n - 11)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-73eccc6ee040e2fdac3d4ece2a31a2060baec659",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the count directly as the cardinality of the qualifying finite matrices and states the full integer equality for every natural n greater than 15.",
+      "credit": "R. H. Hardin is credited on the OEIS entry dated 17 January 2012. The FORMULA field labels the recurrence empirical. TrureTuring supplies a separate formal proof of the same assertion.",
+      "motivation": "OEIS A204612 enumerates five-column binary arrays by a local determinant order. The empirical recurrence would compute each count in the stated tail from the preceding eleven counts.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $(n+1)\\times 5$ arrays with entries in $\\{0,1\\}$ for which the integer determinants of the adjacent $2\\times 2$ blocks are nondecreasing along every row of blocks from left to right and along every column of blocks from top to bottom.\n\nProve the empirical recurrence from OEIS A204612 for every integer $n>15$.\n\n$$\n\\begin{aligned}\na(n)={}&18a(n-1)-73a(n-2)-256a(n-3)+2060a(n-4)\\\\\n       &-1216a(n-5)-12612a(n-6)+18224a(n-7)+20992a(n-8)\\\\\n       &-40064a(n-9)-9984a(n-10)+24576a(n-11).\n\\end{aligned}\n$$",
+      "title": "Hardin’s eleven-term recurrence conjecture for OEIS A204612"
+    },
+    "zh": {
+      "contribution": "Lean 目标用满足条件的有限矩阵子类型的基数直接定义计数，并保留十一个滞后项的符号、系数以及 n 严格大于 15 的全称整数等式。",
+      "credit": "OEIS 条目署名 R. H. Hardin，条目署期为 2012 年 1 月 17 日，公式栏将递推标为经验式。TrureTuring 另行给出同一命题的形式化证明。",
+      "motivation": "OEIS A204612 按相邻块行列式的单调条件计数五列二元数组。该经验递推式用前十一项计算规定范围内的后续计数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下述条件的 $(n+1)\\times 5$ 数组的个数。数组各元素取自 $\\{0,1\\}$。对相邻两行和相邻两列构成的每个 $2\\times 2$ 块取整数行列式，所得行列式在每一块行上从左到右不减，在每一块列上从上到下不减。\n\n证明 OEIS A204612 所列的经验递推式对每个整数 $n>15$ 都成立。\n\n$$\n\\begin{aligned}\na(n)={}&18a(n-1)-73a(n-2)-256a(n-3)+2060a(n-4)\\\\\n       &-1216a(n-5)-12612a(n-6)+18224a(n-7)+20992a(n-8)\\\\\n       &-40064a(n-9)-9984a(n-10)+24576a(n-11).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A204612 十一项递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122115-FB9B-hardin-a204612-eleven-term-recurrence",
+  "review_scope": {
+    "boundary_cases": "The source begins at n=1. The first target index is sixteen, whose lagged arguments range from five through fifteen. Thus all stated subtractions stay in the source domain.",
+    "correspondence": {
+      "conclusion": "The equality uses the literal count on both sides and preserves every sign, coefficient and lag from the empirical formula. Its proof direction is positive.",
+      "correspondence": "The four frozen Lean definitions match the local block interpretation, both monotonicity conditions, the literal cardinality and the universally quantified recurrence. The bilingual statements and assumptions express the same content.",
+      "definitions": "The finite Lean carrier has n+1 rows, five columns and binary entries. Each consecutive two-by-two determinant is calculated over the integers, and the count is the cardinality of arrays satisfying both weak order conditions.",
+      "hypotheses": "The count is for five columns and requires weak increase to the right and down in the determinant grid. The recurrence universally assumes only n greater than fifteen.",
+      "reviewer": "site-review-W29JXNrwMDcLvjItPbKOVvCNaFbS6bz9sDTXrfp2z10",
+      "scope": "This entry covers the displayed recurrence at width five and the published threshold. The dossier’s minimal-order, threshold-sharpness and wider-width questions are separate. The OEIS author date describes the entry.",
+      "source_statement": "The primary source is OEIS A204612. Its title defines the array count, OFFSET starts the sequence at one, and FORMULA supplies the empirical equality for n>15."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own count and proposition. The separate Solution.lean pins and invokes the published TrureTuring theorem, with formal validation delegated to the service and repository CI.",
+    "domains": "The array entries are in Fin 2, the block grid uses Fin n by Fin 4, determinants and arithmetic are in ℤ, and n ranges over naturals satisfying 15 < n.",
+    "nonvacuity": "All-zero arrays qualify at every source height, and sixteen satisfies the threshold. The formula states an identity between finite counts defined independently of it.",
+    "preparer": "site-publication-73eccc6ee040e2fdac3d4ece2a31a2060baec659",
+    "reviewer": "site-review-W29JXNrwMDcLvjItPbKOVvCNaFbS6bz9sDTXrfp2z10",
+    "source_sha256": "c03f7937a8e90c3005cd960277e098d28a943792ef5fbc4d3ade0182d704c9c5",
+    "target_digest": "635316150a723429ebe3e2b02bc14e0ea791802a5ec4c7969d08bc9ae46d78ce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A204612, FORMULA (%F), the line beginning “Empirical: a(n)” and specifying n>15.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited on the OEIS entry, which labels the recurrence empirical. TrureTuring proves the full recurrence for the literal array count in D5.S3.Combinatorics.OrderedMinors.HardinA204612.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "73eccc6ee040e2fdac3d4ece2a31a2060baec659",
+    "sha256": "c03f7937a8e90c3005cd960277e098d28a943792ef5fbc4d3ade0182d704c9c5"
+  },
+  "source_digest": "c03f7937a8e90c3005cd960277e098d28a943792ef5fbc4d3ade0182d704c9c5",
+  "sources": {
+    "README.md": {
+      "sha256": "c03f7937a8e90c3005cd960277e098d28a943792ef5fbc4d3ade0182d704c9c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Integer determinant of a block of two consecutive rows and columns. -/\ndef HardinA204612Target.minor {n : ℕ}\n    (A : Matrix (Fin (n + 1)) (Fin 5) (Fin 2)) (i : Fin n) (j : Fin 4) : ℤ :=\n  Matrix.det !![((A i.castSucc j.castSucc).val : ℤ), ((A i.castSucc j.succ).val : ℤ);\n    ((A i.succ j.castSucc).val : ℤ), ((A i.succ j.succ).val : ℤ)]\n\n/-- The grid of block determinants is nondecreasing to the right and down. -/\ndef HardinA204612Target.OrderedMinors {n : ℕ}\n    (A : Matrix (Fin (n + 1)) (Fin 5) (Fin 2)) : Prop :=\n  (∀ i : Fin n, Monotone (HardinA204612Target.minor A i)) ∧\n    (∀ j : Fin 4, Monotone (fun i : Fin n => HardinA204612Target.minor A i j))\n\n/-- The integer-valued count of qualifying arrays. -/\nnoncomputable def HardinA204612Target.a (n : ℕ) : ℤ :=\n  (Nat.card {A : Matrix (Fin (n + 1)) (Fin 5) (Fin 2) // HardinA204612Target.OrderedMinors A} : ℤ)\n\n/-- The empirical recurrence in the FORMULA field of OEIS A204612. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 15 < n →\n    HardinA204612Target.a n = 18 * HardinA204612Target.a (n - 1) -\n      73 * HardinA204612Target.a (n - 2) - 256 * HardinA204612Target.a (n - 3) +\n      2060 * HardinA204612Target.a (n - 4) - 1216 * HardinA204612Target.a (n - 5) -\n      12612 * HardinA204612Target.a (n - 6) + 18224 * HardinA204612Target.a (n - 7) +\n      20992 * HardinA204612Target.a (n - 8) - 40064 * HardinA204612Target.a (n - 9) -\n      9984 * HardinA204612Target.a (n - 10) + 24576 * HardinA204612Target.a (n - 11)\n",
+    "state": "preparing",
+    "target_digest": "635316150a723429ebe3e2b02bc14e0ea791802a5ec4c7969d08bc9ae46d78ce"
+  },
+  "target_id": "proposition"
+}

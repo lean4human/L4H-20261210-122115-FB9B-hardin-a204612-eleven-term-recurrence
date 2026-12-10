@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS count begins at n=1, when the arrays have two rows. The Lean count extends to n=0, but that added value is outside both the target domain and its lagged arguments.",
+      "clause": "binary-array-count",
+      "conclusion": "The displayed a(n) directly counts the qualifying arrays by finite cardinality. The integer representation allows the negative coefficients of the recurrence.",
+      "definitions": "Matrix (Fin (n + 1)) (Fin 5) (Fin 2) uses n+1 rows, five columns and entries 0 or 1. The integer cast of Nat.card counts the subtype of qualifying matrices.",
+      "dependencies": "The dependency for this clause is the finite matrix carrier, its OrderedMinors subtype and the standard Nat.card cast into integers. No theorem about the recurrence is assumed.",
+      "hypotheses": "The subtype imposes exactly OrderedMinors on the binary matrix carrier. It adds no normalization, boundary row, symmetry quotient or requirement that distinct determinants differ.",
+      "nonvacuity": "For every positive n the all-zero matrix qualifies because all adjacent determinants are zero. Each carrier is finite and its qualifying matrices include this explicit element.",
+      "quantifiers": "For each positive height parameter, the carrier ranges over every array of the specified shape. The recurrence later quantifies the admissible height parameters universally.",
+      "scope_and_credit": "The literal five-column count comes from the title of Hardin’s A204612 entry. A204616 column 4 gives context for the width and does not extend this clause to other widths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last start uses the last adjacent row pair and the last adjacent column pair. The Fin n and Fin 4 ranges exclude out-of-array starts and do not wrap around.",
+      "clause": "adjacent-integer-determinant",
+      "conclusion": "The resulting integer at each grid position is the conventional determinant of that adjacent two-by-two block. In particular an off-diagonal product can contribute a negative value.",
+      "definitions": "At a block start, castSucc selects the row or column at that start and succ selects its immediate neighbor. Matrix.det on the four entries ordered u,v,w,z computes uz minus vw.",
+      "dependencies": "The standard two-by-two Matrix.det expansion over the integers gives the stated entry formula. This is a local definition independent of the recurrence and of the upstream proof.",
+      "hypotheses": "The carrier supplies binary entries, which are coerced to integers individually before evaluation. Adjacency is built into the finite indices instead of being an additional test.",
+      "nonvacuity": "At every source height n at least one, the determinant grid contains four columns and at least one row. The primary example at n=4 also exhibits determinants of both signs.",
+      "quantifiers": "Every block start is indexed once by i in Fin n and j in Fin 4, covering all consecutive row and column pairs of an (n+1)-by-five array.",
+      "scope_and_credit": "The title of A204612 names two-by-two subblocks. Its sample arrays corroborate the usual adjacent interpretation and the conventional signed determinant orientation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n=1 there is one block row, so the column condition is automatic and the row condition still compares the four block determinants. The first target height is n=16.",
+      "clause": "row-and-column-order",
+      "conclusion": "Qualifying arrays have weakly increasing determinant rows to the right and weakly increasing determinant columns downwards, matching the two directions in the OEIS title.",
+      "definitions": "Monotone compares integer determinant values using the natural order of the finite row or column index. It yields the same condition as successive weak inequalities by transitivity.",
+      "dependencies": "The order predicate uses the local integer minor and the standard Monotone relation on each finite index chain. It requires no ordering of the binary matrix values themselves.",
+      "hypotheses": "Both directions are required together and tie values are permitted. Each comparison is between block determinants in the same block row or column.",
+      "nonvacuity": "Constant zero determinants satisfy both weak order conditions. The first n=4 source example has a negative top-left and a positive bottom-right entry and also satisfies both directions.",
+      "quantifiers": "The first conjunct covers every block row, with its column function monotone. The second covers every block column, with its row function monotone.",
+      "scope_and_credit": "The rightward and downward condition is from A204612. A204796, listed in CROSSREFS, uses a lexicographic condition and is a distinct sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=16 the lag indices are 15 through 5, all positive. For every larger n natural subtraction by an integer lag from one through eleven agrees with ordinary subtraction.",
+      "clause": "index-domain-and-threshold",
+      "conclusion": "The recurrence is an equality at every n at least sixteen. The frozen claim does not assert recurrence values below sixteen or characterize the least possible starting index.",
+      "definitions": "The sequence index is n, which is one less than the number of array rows. OFFSET 1,1 supplies the positive starting index, and each n minus k is the sequence index of a lag.",
+      "dependencies": "The index domain relies on the source OFFSET and the strict comparison in FORMULA. The finite published table supplies neither a restriction nor a premise for the statement.",
+      "hypotheses": "The only numerical threshold in the antecedent is strict 15 < n. The text’s positivity requirement describes the count and follows for every n in the target statement.",
+      "nonvacuity": "The antecedent holds already at n=16 and at arbitrarily large heights. Qualifying arrays exist there, and all eleven referenced indices have literal counting interpretations.",
+      "quantifiers": "The OEIS formula applies to every integer n greater than fifteen. Such integers are positive, so universal quantification over natural n subject to 15 < n covers exactly the same heights.",
+      "scope_and_credit": "The chosen starting range is the one in the empirical formula of Hardin’s entry. The archive’s sharper-threshold question on lines 56 and 63 is separately recorded.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are exactly eleven terms with lag indices n−1 through n−11. At n=16 all of them stay within the positive-index source sequence, and n=15 is outside the assertion.",
+      "clause": "eleven-lag-recurrence",
+      "conclusion": "The signed coefficients for lags 1 through 11 are 18, −73, −256, 2060, −1216, −12612, 18224, 20992, −40064, −9984 and 24576, matching the frozen equality and OEIS.",
+      "definitions": "The left side uses the literal integer count a(n). Each right-hand term multiplies that same counting function at n minus its specified lag by the stated integer coefficient.",
+      "dependencies": "The target uses Mathlib’s matrix, finite cardinality, order and integer arithmetic. The separate proposed proof cites the full pinned TrureTuring theorem whose claim unfolds to this target.",
+      "hypotheses": "The threshold n>15 is the only recurrence hypothesis. No assumption that earlier values already satisfy a recurrence, or that finitely many cases agree, enters the proposition.",
+      "nonvacuity": "The equality asserts an arithmetic identity between independently defined finite counts for every admissible height. It is stronger than a definition-by-recurrence or agreement on the sample.",
+      "quantifiers": "A single universal n under 15 < n fixes the left side and all eleven lag arguments. There is no existential choice of coefficients, sign pattern or initial values.",
+      "scope_and_credit": "OEIS credits R. H. Hardin on the entry and designates the formula empirical. The later formal proof is by TrureTuring at the pinned declaration, and minimal order remains outside its claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "71b97158689845a0fc5a1bbadfe0657c8bd50b544cbaa27786070439010bf5c2",
+  "repository": "lean4human/L4H-20261210-122115-FB9B-hardin-a204612-eleven-term-recurrence",
+  "reviewer_operation": "site-review-W29JXNrwMDcLvjItPbKOVvCNaFbS6bz9sDTXrfp2z10",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS title, OFFSET and FORMULA jointly give the full A204612 obligation, with the EXAMPLE clarifying the adjacent determinant convention. The five anchored clauses account for the array cardinality, the signed local determinant, both weak ordering directions, the strict universal threshold and all eleven lags. The frozen README, decoded bilingual publication fields and Target agree on that scope. The archive extensions are individually identified outside the primary assertion.",
+  "source_digest": "c03f7937a8e90c3005cd960277e098d28a943792ef5fbc4d3ade0182d704c9c5",
+  "target_id": "proposition"
+}
